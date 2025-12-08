@@ -10,10 +10,7 @@ class NotificationServiceImpl(
 
     private val serviceAccountJson = readFile(serviceAccountPath)
     private val credentials = GoogleCredentials.fromJson(serviceAccountJson)
-    private val messaging = FcmService(
-        projectId = "your-project-id", // TODO: Update Flareon to read project ID from credentials
-        credentials = credentials
-    )
+    private val messaging = FcmService(credentials)
 
     override suspend fun sendNotification(token: String, title: String, body: String) {
         messaging.sendNotification(token, title, body)

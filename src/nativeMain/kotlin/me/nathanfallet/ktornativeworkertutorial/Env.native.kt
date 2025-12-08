@@ -1,6 +1,7 @@
 package me.nathanfallet.ktornativeworkertutorial
 
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.UnsafeNumber
 import kotlinx.cinterop.refTo
 import kotlinx.cinterop.toKString
 import platform.posix.*
@@ -10,7 +11,7 @@ actual fun getEnv(name: String): String? {
     return getenv(name)?.toKString()
 }
 
-@OptIn(ExperimentalForeignApi::class)
+@OptIn(ExperimentalForeignApi::class, UnsafeNumber::class)
 actual fun readFile(path: String): String {
     val file = fopen(path, "r") ?: throw IllegalArgumentException("Cannot open file: $path")
     try {

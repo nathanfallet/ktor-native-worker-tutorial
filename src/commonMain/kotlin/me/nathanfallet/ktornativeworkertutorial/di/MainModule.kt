@@ -4,6 +4,7 @@ import io.ktor.server.application.*
 import me.nathanfallet.ktornativeworkertutorial.getEnv
 import me.nathanfallet.ktornativeworkertutorial.messaging.MessageBroker
 import me.nathanfallet.ktornativeworkertutorial.messaging.RabbitMqMessageBroker
+import me.nathanfallet.ktornativeworkertutorial.messaging.handlers.SendNotificationHandler
 import me.nathanfallet.ktornativeworkertutorial.routes.RoutesDependencies
 import me.nathanfallet.ktornativeworkertutorial.services.NotificationService
 import me.nathanfallet.ktornativeworkertutorial.services.NotificationServiceImpl
@@ -26,6 +27,9 @@ val Application.mainModule
                 serviceAccountPath = getEnv("SERVICE_ACCOUNT_PATH") ?: "firebase-admin-sdk.json",
             )
         }
+
+        // Handlers
+        single { SendNotificationHandler(get()) }
 
         // Routes
         single { RoutesDependencies(get()) }

@@ -5,11 +5,11 @@ import dev.kourier.amqp.channel.AMQPChannel
 import dev.kourier.amqp.channel.exchangeDeclare
 import dev.kourier.amqp.channel.queueBind
 import dev.kourier.amqp.channel.queueDeclare
+import dev.kourier.amqp.connection.AMQPConnection
 import dev.kourier.amqp.properties
 import dev.kourier.amqp.robust.createRobustAMQPConnection
 import io.ktor.utils.io.core.*
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.runBlocking
 import me.nathanfallet.ktornativeworkertutorial.Constants
 
 class RabbitMqMessageBroker(
@@ -19,43 +19,38 @@ class RabbitMqMessageBroker(
     private val user: String,
     private val password: String,
 ) : MessageBroker {
-    private val amqpConnection by lazy {
-        runBlocking { // TODO: See if we can avoid runBlocking here
-            createRobustAMQPConnection(coroutineScope) {
-                server {
-                    host = this@RabbitMqMessageBroker.host
-                    port = this@RabbitMqMessageBroker.port
-                    user = this@RabbitMqMessageBroker.user
-                    password = this@RabbitMqMessageBroker.password
-                }
+    private lateinit var amqpConnection: AMQPConnection
+    private lateinit var amqpChannel: AMQPChannel
+
+    override suspend fun initialize() {
+        amqpConnection = createRobustAMQPConnection(coroutineScope) {
+            server {
+                host = this@RabbitMqMessageBroker.host
+                port = this@RabbitMqMessageBroker.port
+                user = this@RabbitMqMessageBroker.user
+                password = this@RabbitMqMessageBroker.password
+            }
+        }
+
+        amqpChannel = amqpConnection.openChannel().also {
+            it.exchangeDeclare {
+                name = Constants.RABBITMQ_EXCHANGE
+                type = BuiltinExchangeType.TOPIC
+            }
+            it.queueDeclare {
+                name = Constants.RABBITMQ_QUEUE
+                durable = true
+            }
+            it.queueBind {
+                queue = Constants.RABBITMQ_QUEUE
+                exchange = Constants.RABBITMQ_EXCHANGE
+                routingKey = Constants.RABBITMQ_ROUTING_KEY
             }
         }
     }
-
-    private val amqpChannel by lazy {
-        runBlocking { // TODO: See if we can avoid runBlocking here
-            amqpConnection.openChannel().also {
-                it.exchangeDeclare {
-                    name = Constants.RABBITMQ_EXCHANGE
-                    type = BuiltinExchangeType.TOPIC
-                }
-                it.queueDeclare {
-                    name = Constants.RABBITMQ_QUEUE
-                    durable = true
-                }
-                it.queueBind {
-                    queue = Constants.RABBITMQ_QUEUE
-                    exchange = Constants.RABBITMQ_EXCHANGE
-                    routingKey = Constants.RABBITMQ_ROUTING_KEY
-                }
-            }
-        }
-    }
-
-    fun getChannel(): AMQPChannel = amqpChannel
 
     override suspend fun publish(exchange: String, routingKey: String, message: String) {
-        getChannel().basicPublish(
+        amqpChannel.basicPublish(
             body = message.toByteArray(),
             exchange = exchange,
             routingKey = routingKey,
@@ -66,11 +61,11 @@ class RabbitMqMessageBroker(
     }
 
     override suspend fun startConsuming(queue: String, handler: MessageHandler) {
-        getChannel().basicConsume(
+        amqpChannel.basicConsume(
             queue = queue,
             noAck = false,
             onDelivery = { delivery ->
-                // Error management?
+                // TODO: Error management?
                 handler(delivery.message.routingKey, delivery.message.body.decodeToString())
             }
         )
