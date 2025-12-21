@@ -1,8 +1,7 @@
 # Ktor native worker tutorial
 
-> ⚠️ This is a work in progress. Project and tutorials are not ready yet.
-
-Here is the full project of my Ktor native worker tutorial.
+Here is the full project of
+my [Ktor native worker tutorial](https://nathanfallet.github.io/ktor-native-worker-tutorial/).
 
 ## Run the project
 
