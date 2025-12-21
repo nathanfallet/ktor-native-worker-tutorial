@@ -143,7 +143,8 @@ class RabbitMqMessageBroker(
 
 ## Using the Kourier AMQP Client
 
-The project uses the [Kourier AMQP client](https://github.com/kourier/kourier) (`dev.kourier:amqp-client-robust`), which
+The project uses the [Kourier AMQP client](https://github.com/kourier-amqp/kourier) (`dev.kourier:amqp-client-robust`),
+which
 provides:
 
 - Kotlin Multiplatform support
@@ -257,7 +258,6 @@ Configuration:
 **File**: `src/commonMain/kotlin/me/nathanfallet/ktornativeworkertutorial/config/MessageBroker.kt`
 
 ```kotlin
-// TODO: We still have a `runBlocking` here which is not ideal...
 fun Application.configureMessageBroker() = runBlocking {
     val messageBroker by inject<MessageBroker>()
     messageBroker.initialize()
@@ -270,7 +270,6 @@ This configuration function:
 1. Injects the `MessageBroker` instance from Koin
 2. Initializes the connection and channel
 3. Starts consuming messages with the `SendNotificationHandler`
-4. Uses `runBlocking` (note: marked with TODO for potential improvement)
 
 ## Environment Configuration
 
