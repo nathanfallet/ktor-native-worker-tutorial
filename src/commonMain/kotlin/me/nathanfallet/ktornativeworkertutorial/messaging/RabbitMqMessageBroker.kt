@@ -65,8 +65,8 @@ class RabbitMqMessageBroker(
             queue = queue,
             noAck = false,
             onDelivery = { delivery ->
-                // TODO: Error management?
                 handler(delivery.message.routingKey, delivery.message.body.decodeToString())
+                amqpChannel.basicAck(delivery.message.deliveryTag, false)
             }
         )
     }
