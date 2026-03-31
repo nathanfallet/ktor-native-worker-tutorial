@@ -66,8 +66,8 @@ class NotificationServiceImpl(
 
 ## Using the Flareon Library
 
-The project uses the [Flareon library](https://github.com/guimauvedigital/flareon) (
-`digital.guimauve.flareon:messaging`), which provides:
+The project uses the [Flareon library](https://github.com/nathanfallet/flareon) (`me.nathanfallet.flareon:messaging`),
+which provides:
 
 - Kotlin Multiplatform support for FCM
 - Native compatibility (works on JVM and Native targets)
@@ -94,7 +94,7 @@ And in `gradle/libs.versions.toml`:
 flareon = "0.1.1"
 
 [libraries]
-flareon-messaging = { module = "digital.guimauve.flareon:messaging", version.ref = "flareon" }
+flareon-messaging = { module = "me.nathanfallet.flareon:messaging", version.ref = "flareon" }
 ```
 
 ## Firebase Service Account Setup

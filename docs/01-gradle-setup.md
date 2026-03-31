@@ -38,7 +38,7 @@ ktor-server-content-negotiation = { module = "io.ktor:ktor-server-content-negoti
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-ktor = { module = "io.insert-koin:koin-ktor", version.ref = "koin" }
 amqp = { module = "dev.kourier:amqp-client-robust", version.ref = "amqp" }
-flareon-messaging = { module = "digital.guimauve.flareon:messaging", version.ref = "flareon" }
+flareon-messaging = { module = "me.nathanfallet.flareon:messaging", version.ref = "flareon" }
 logback-core = { module = "ch.qos.logback:logback-core", version.ref = "logback" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 ```

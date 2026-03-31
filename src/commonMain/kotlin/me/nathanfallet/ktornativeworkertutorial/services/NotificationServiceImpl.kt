@@ -1,7 +1,7 @@
 package me.nathanfallet.ktornativeworkertutorial.services
 
-import digital.guimauve.flareon.core.credentials.GoogleCredentials
-import digital.guimauve.flareon.messaging.FcmService
+import me.nathanfallet.flareon.core.credentials.GoogleCredentials
+import me.nathanfallet.flareon.messaging.FcmService
 import me.nathanfallet.ktornativeworkertutorial.readFile
 
 class NotificationServiceImpl(
